@@ -9,3 +9,6 @@ node_modules/
 
 # Logs
 *.log
+
+# Build Outputs (Maven/Quarkus)
+target/
