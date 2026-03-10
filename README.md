@@ -81,13 +81,31 @@ curl -s -X POST http://localhost:8000/api/policies \
 - Event is published to Kafka
 - Terminal logs for `claim-service` and `notification-service` will show they processed the event concurrently.
 
-### 2. Verify Policy Data
+### 2. Verify Asynchronous Events (Docker Logs)
+To prove that Kafka routing and concurrency is working perfectly, observe the container logs:
+
+Check **Policy Service** (Producer) logs:
+```bash
+docker compose logs policy-service | tail -n 10
+```
+
+Check **Claim Service** (Consumer 1) logs:
+```bash
+docker compose logs claim-service | tail -n 10
+```
+
+Check **Notification Service** (Consumer 2) logs:
+```bash
+docker compose logs notification-service | tail -n 10
+```
+
+### 3. Verify Policy Data
 ```bash
 curl -s -X GET http://localhost:8000/api/policies \
   -H "apikey: SECRET_MY_API_KEY_123"
 ```
 
-### 3. Verify Claim Data
+### 4. Verify Claim Data
 ```bash
 curl -s -X GET http://localhost:8000/api/claims \
   -H "apikey: SECRET_MY_API_KEY_123"
