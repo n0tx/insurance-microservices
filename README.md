@@ -41,6 +41,23 @@ The entire ecosystem (Databases, Broker, Gateway, and 3 Microservices) can be sp
    docker compose up -d
    ```
 3. Wait for about 30 seconds for all services to be fully healthy (especially Kafka and Kong).
+4. Configure **Kong API Gateway** routing and security by running these commands:
+   ```bash
+   # 1. Register Policy Service Route
+   curl -s -X POST http://localhost:8001/services -d name=policy-service -d url=http://policy-service:8080/policies
+   curl -s -X POST http://localhost:8001/services/policy-service/routes -d name=policy-route --data-urlencode "paths[]=/api/policies"
+   
+   # 2. Register Claim Service Route
+   curl -s -X POST http://localhost:8001/services -d name=claim-service -d url=http://claim-service:8080/claims
+   curl -s -X POST http://localhost:8001/services/claim-service/routes -d name=claim-route --data-urlencode "paths[]=/api/claims"
+   
+   # 3. Enable Key-Auth Security Plugin Globally
+   curl -s -X POST http://localhost:8001/plugins -d name=key-auth
+   
+   # 4. Bikin Akses Consumer (API Key)
+   curl -s -X POST http://localhost:8001/consumers -d custom_id=mobile-app -d username=mobile-app
+   curl -s -X POST http://localhost:8001/consumers/mobile-app/key-auth -d key=SECRET_MY_API_KEY_123
+   ```
 
 ---
 
