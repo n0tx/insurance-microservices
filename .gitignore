@@ -1,0 +1,11 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Node / OS
+node_modules/
+.DS_Store
+
+# Logs
+*.log
