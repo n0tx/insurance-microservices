@@ -99,6 +99,13 @@ Check **Notification Service** (Consumer 2) logs:
 docker compose logs notification-service | tail -n 10
 ```
 
+Check **Kafka Broker** raw messages logic:
+```bash
+docker exec -it insurance-microservices-kafka-1 \
+  kafka-console-consumer --bootstrap-server localhost:9092 \
+  --topic policy-approved-events --from-beginning --timeout-ms 5000
+```
+
 ### 3. Verify Policy Data
 ```bash
 curl -s -X GET http://localhost:8000/api/policies \
